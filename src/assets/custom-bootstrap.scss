@@ -1,0 +1,47 @@
+// 1. Override Bootstrap variables BEFORE importing
+$primary: #5e72e4;
+$secondary: #8392ab;
+$success: #2dce89;
+$danger: #f5365c;
+
+$font-family-base: 'Inter', system-ui, sans-serif;
+$body-bg: #f7fafc;
+$border-radius: 0.375rem;
+
+// Add more variable overrides here
+// See: https://github.com/twbs/bootstrap/blob/main/scss/_variables.scss
+
+// 2. Import Bootstrap's source files
+@import 'bootstrap/scss/bootstrap';
+
+// 3. Add your custom styles
+
+// Navbar brand hover effect
+.navbar-brand {
+  transition: all 0.3s ease-in-out;
+  text-decoration: none !important;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
+  }
+
+  &:focus {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+    outline: none;
+  }
+}
+
+.view-card {
+  transition: box-shadow 0.3s ease-in-out;
+  width: 200px;
+  height: 120px;
+  font-size: 1.5rem;
+
+  &:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+  }
+}
