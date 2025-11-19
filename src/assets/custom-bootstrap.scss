@@ -45,3 +45,61 @@ $border-radius: 0.375rem;
     text-decoration: none;
   }
 }
+
+// Mixin for custom border radius on specific corners
+@mixin rounded-corners($corners...) {
+  @each $corner in $corners {
+    @if $corner == 'top-left' {
+      border-top-left-radius: $border-radius;
+    } @else if $corner == 'top-right' {
+      border-top-right-radius: $border-radius;
+    } @else if $corner == 'bottom-left' {
+      border-bottom-left-radius: $border-radius;
+    } @else if $corner == 'bottom-right' {
+      border-bottom-right-radius: $border-radius;
+    } @else if $corner == 'all' {
+      border-radius: $border-radius;
+    }
+  }
+}
+
+// Example utility classes using the mixin
+$corner-maps: (
+  'custom': (
+    'all',
+  ),
+  'top': (
+    'top-left',
+    'top-right',
+  ),
+  'bottom': (
+    'bottom-left',
+    'bottom-right',
+  ),
+  'left': (
+    'top-left',
+    'bottom-left',
+  ),
+  'right': (
+    'top-right',
+    'bottom-right',
+  ),
+  'top-left': (
+    'top-left',
+  ),
+  'top-right': (
+    'top-right',
+  ),
+  'bottom-left': (
+    'bottom-left',
+  ),
+  'bottom-right': (
+    'bottom-right',
+  ),
+);
+
+@each $name, $corners in $corner-maps {
+  .rounded-#{$name} {
+    @include rounded-corners($corners...);
+  }
+}
